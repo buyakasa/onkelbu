@@ -124,9 +124,6 @@
     /* 3) Knoepfe gleiten sanft herein */
     nav > .knopf{animation:rein .7s cubic-bezier(.2,.7,.2,1) backwards; animation-delay:calc(.5s + var(--k) * 110ms)}
     nav > button.knopf.hervor{animation:rein .7s cubic-bezier(.2,.7,.2,1) backwards calc(.5s + var(--k) * 110ms), puls 3.6s ease-in-out 1.6s infinite}
-    /* 2) Kacheln: erst volle Farbe ueber dem Text, dann verblasst sie und der Text darunter wird sichtbar */
-    .kachel::after{content:""; position:absolute; inset:0; border-radius:inherit; background:var(--f); opacity:1; pointer-events:none}
-    .lm.offen .kachel::after{opacity:0; transition:opacity 1.8s ease calc(.5s + var(--i) * 200ms)}
   }
 </style>
 </head>
