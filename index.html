@@ -90,6 +90,21 @@
   .kachel .km{font-size:.76rem; line-height:1.3; opacity:.92; flex:1}
   .kachel .kd{margin-top:6px; align-self:flex-start; background:rgba(255,255,255,.95); color:var(--text); font-weight:700; font-size:.76rem; padding:5px 10px; border-radius:999px}
   [hidden]{display:none!important}
+
+  /* App-Symbole */
+  .emo.ico{background:color-mix(in srgb, var(--f) 14%, #fff); color:var(--f)}
+  .emo.ico.yt{background:#e0263a; color:#fff}
+  /* Lernmittel hervorgehoben */
+  button.knopf.hervor{position:relative; background:linear-gradient(135deg,#ffe066,#ffb300); border-left:none; padding:20px 20px 18px;
+                      box-shadow:0 10px 26px rgba(255,170,0,.45), 0 0 0 3px #fff inset; animation:puls 3.6s ease-in-out infinite}
+  button.knopf.hervor .emo{background:rgba(255,255,255,.65); font-size:1.9rem; width:52px; height:52px}
+  button.knopf.hervor b{font-size:1.38rem}
+  button.knopf.hervor small{color:#5a4300; font-weight:700}
+  button.knopf.hervor .pfeil{color:var(--text)}
+  .badge{position:absolute; top:-9px; right:14px; background:#e0263a; color:#fff; font:800 .72rem "Baloo 2",sans-serif; letter-spacing:.6px;
+         text-transform:uppercase; padding:3px 11px; border-radius:999px; box-shadow:0 3px 8px rgba(0,0,0,.22); transform:rotate(3deg)}
+  @keyframes puls{0%,100%{box-shadow:0 10px 26px rgba(255,170,0,.45),0 0 0 3px #fff inset}50%{box-shadow:0 12px 32px rgba(255,170,0,.7),0 0 0 3px #fff inset}}
+  @media (prefers-reduced-motion:reduce){button.knopf.hervor{animation:none}}
 </style>
 </head>
 <body>
@@ -114,13 +129,14 @@
 
   <nav>
     <a class="knopf gross" style="--f:#e0263a" data-z="youtube" href="https://www.youtube.com/@LernenmitOnkelBu?sub_confirmation=1">
-      <span class="emo">▶️</span>
+      <span class="emo ico yt"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4.5" fill="#fff"/><path d="M10 9l5.5 3-5.5 3z" fill="#e0263a"/></svg></span>
       <span><b>Alle Folgen auf YouTube</b><small>Farben, Formen & mehr – ganz in Ruhe</small><span class="at">@LernenmitOnkelBu</span></span>
       <span class="pfeil">→</span>
     </a>
-    <button type="button" class="knopf" id="lm-btn" style="--f:var(--gelb)" aria-expanded="false" aria-controls="lm">
+    <button type="button" class="knopf hervor" id="lm-btn" style="--f:#ffb300" aria-expanded="false" aria-controls="lm">
+      <span class="badge">Gratis</span>
       <span class="emo">🖍️</span>
-      <span><b>Lernmittel</b><small>Malhefte zum Ausdrucken, kostenlos</small></span>
+      <span><b>Lernmittel</b><small>9 Malhefte zum Ausdrucken. Tippen &amp; ausmalen!</small></span>
       <span class="pfeil">▾</span>
     </button>
     <section class="lm" id="lm" aria-label="Malhefte">
@@ -180,19 +196,19 @@
         </div>
       </div></div>
     </section>
-    <a class="knopf" style="--f:var(--rosa)" data-z="instagram" href="https://www.instagram.com/heyonkelbu/">
-      <span class="emo">📸</span>
+    <a class="knopf" style="--f:#d6249f" data-z="instagram" href="https://www.instagram.com/heyonkelbu/">
+      <span class="emo ico"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="6" width="17" height="13" rx="3.5"/><circle cx="12" cy="12.5" r="3.6"/><path d="M8.5 6l1.2-2h4.6l1.2 2"/><circle cx="17.3" cy="9.3" r=".6" fill="currentColor"/></svg></span>
       <span><b>Instagram</b><small>Kurze Clips & Tipps für Eltern</small><span class="at">@heyonkelbu</span></span>
       <span class="pfeil">→</span>
     </a>
-    <a class="knopf" style="--f:var(--blau)" data-z="tiktok" href="https://www.tiktok.com/@onkel_bu">
-      <span class="emo">🎵</span>
+    <a class="knopf" style="--f:#111" data-z="tiktok" href="https://www.tiktok.com/@onkel_bu">
+      <span class="emo ico"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4v10.2a3.4 3.4 0 1 1-3.4-3.4"/><path d="M14 4c.4 2.4 2 3.9 4.6 4.1"/></svg></span>
       <span><b>TikTok</b><small>Kurze ruhige Clips</small><span class="at">@onkel_bu</span></span>
       <span class="pfeil">→</span>
     </a>
-    <a class="knopf" style="--f:var(--orange)" data-z="pinterest" href="https://de.pinterest.com/heyonkelbu/">
-      <span class="emo">📌</span>
-      <span><b>Pinterest</b><small>Ideen zum Entdecken im Alltag</small><span class="at">@heyonkelbu</span></span>
+    <a class="knopf" style="--f:#1877f2" data-z="facebook" href="https://www.facebook.com/heyonkelbu">
+      <span class="emo ico"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19c.4-3.2 2.6-5 5.5-5s5.1 1.8 5.5 5"/><circle cx="17" cy="9.5" r="2.4"/><path d="M16.5 14.2c2.4-.2 4 1.3 4.3 3.8"/></svg></span>
+      <span><b>Facebook</b><small>Neuigkeiten & Austausch für Eltern</small><span class="at">@heyonkelbu</span></span>
       <span class="pfeil">→</span>
     </a>
   </nav>
