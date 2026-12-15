@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lernen mit Onkel Bu</title>
-<meta name="description" content="Ruhige Lernvideos für Kleinkinder ab 1 Jahr – Farben, Formen & mehr, ohne Reizüberflutung. Neue Folgen jeden Dienstag und Freitag um 16 Uhr auf YouTube.">
+<meta name="description" content="Ruhige Lernvideos für Kleinkinder ab 1 Jahr – Farben, Formen & mehr, ohne Reizüberflutung. Neue Folgen jeden Dienstag und Freitag um 16 Uhr auf YouTube. Dazu kostenlose Malhefte zum Ausdrucken.">
 <meta property="og:title" content="Lernen mit Onkel Bu">
 <meta property="og:description" content="Ruhige Lernvideos für Kleinkinder ab 1 Jahr 🌈">
 <meta property="og:image" content="burak.jpg">
@@ -65,6 +65,31 @@
   .knopf.gross .at{color:rgba(255,255,255,.85)}
   .hinweis b{display:block; font-family:"Baloo 2",sans-serif; font-size:1.05rem; color:var(--text); margin-bottom:4px}
   footer{margin-top:20px; font-size:.8rem; color:var(--weich)}
+
+  /* Lernmittel (Malhefte) */
+  button.knopf{width:100%; font:inherit; border:0; cursor:pointer; border-left:8px solid var(--f)}
+  button.knopf .pfeil{transition:transform .3s}
+  button.knopf[aria-expanded="true"] .pfeil{transform:rotate(180deg)}
+  .lm{display:grid; grid-template-rows:0fr; transition:grid-template-rows .45s ease; margin-top:-14px}
+  .lm.offen{grid-template-rows:1fr; margin-top:0}
+  .lm-in{overflow:hidden; min-height:0; visibility:hidden; transition:visibility 0s linear .45s}
+  .lm.offen .lm-in{visibility:visible; transition-delay:0s}
+  .lm-box{background:var(--karte); border-radius:20px; padding:14px 12px 16px; box-shadow:0 6px 18px rgba(0,0,0,.09)}
+  .lm-hint{font-size:.9rem; color:var(--weich); line-height:1.4; margin:2px 4px 12px}
+  .chips{display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-bottom:12px}
+  .chip{font:inherit; font-family:"Baloo 2",sans-serif; font-weight:800; font-size:.98rem; padding:6px 16px; border-radius:999px;
+        border:2px solid var(--text); background:#fff; color:var(--text); display:inline-flex; align-items:center; gap:6px}
+  .chip[aria-selected="true"]{background:var(--gelb)}
+  .chip.bald{border:2px dashed #b5b5bd; color:#8d8d97; background:rgba(255,255,255,.6)}
+  .chip.bald small{font:700 .68rem "Nunito",sans-serif; background:#eee; color:#777; border-radius:999px; padding:1px 7px}
+  .kacheln{display:grid; grid-template-columns:repeat(2,1fr); gap:10px}
+  .kachel{display:flex; flex-direction:column; gap:4px; text-decoration:none; color:#fff; background:var(--f); border-radius:16px;
+          padding:14px 12px 12px; text-align:left; box-shadow:0 4px 12px rgba(0,0,0,.14); transition:transform .15s}
+  .kachel:active{transform:scale(.97)}
+  .kachel .kn{font-family:"Baloo 2",sans-serif; font-weight:800; font-size:1.55rem; line-height:1.05}
+  .kachel .km{font-size:.76rem; line-height:1.3; opacity:.92; flex:1}
+  .kachel .kd{margin-top:6px; align-self:flex-start; background:rgba(255,255,255,.95); color:var(--text); font-weight:700; font-size:.76rem; padding:5px 10px; border-radius:999px}
+  [hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -93,6 +118,68 @@
       <span><b>Alle Folgen auf YouTube</b><small>Farben, Formen & mehr – ganz in Ruhe</small><span class="at">@LernenmitOnkelBu</span></span>
       <span class="pfeil">→</span>
     </a>
+    <button type="button" class="knopf" id="lm-btn" style="--f:var(--gelb)" aria-expanded="false" aria-controls="lm">
+      <span class="emo">🖍️</span>
+      <span><b>Lernmittel</b><small>Malhefte zum Ausdrucken, kostenlos</small></span>
+      <span class="pfeil">▾</span>
+    </button>
+    <section class="lm" id="lm" aria-label="Malhefte">
+      <div class="lm-in"><div class="lm-box">
+        <div class="chips" role="tablist" aria-label="Themen">
+          <button type="button" class="chip" role="tab" aria-selected="true" data-cat="farben">Farben</button>
+          <span class="chip bald" aria-disabled="true">Formen <small>bald</small></span>
+          <span class="chip bald" aria-disabled="true">Tiere <small>bald</small></span>
+        </div>
+        <p class="lm-hint">Ein Heft pro Farbe: 6 Alltagsmotive zum Ausmalen. Oben rechts zeigt die Vorlage, wie es aussieht.</p>
+        <div class="kacheln" data-group="farben" role="tabpanel">
+        <a class="kachel" style="--f:#E5484D" href="malhefte/Onkel-Bu-Malheft-Farben-Rot.pdf" download data-z="download-farben-rot" aria-label="Malheft Farben Rot als PDF herunterladen">
+          <span class="kn">Rot</span>
+          <span class="km">Herz, Pilz, Haus, Zug, Stift, Topf</span>
+          <span class="kd">PDF herunterladen</span>
+        </a>
+        <a class="kachel" style="--f:#3F8FE0" href="malhefte/Onkel-Bu-Malheft-Farben-Blau.pdf" download data-z="download-farben-blau" aria-label="Malheft Farben Blau als PDF herunterladen">
+          <span class="kn">Blau</span>
+          <span class="km">Wal, Boot, Schirm, Stuhl, Eis, Schuh</span>
+          <span class="kd">PDF herunterladen</span>
+        </a>
+        <a class="kachel" style="--f:#E9AA00" href="malhefte/Onkel-Bu-Malheft-Farben-Gelb.pdf" download data-z="download-farben-gelb" aria-label="Malheft Farben Gelb als PDF herunterladen">
+          <span class="kn">Gelb</span>
+          <span class="km">Stern, Sonne, Mais, Licht, Kran, Brot</span>
+          <span class="kd">PDF herunterladen</span>
+        </a>
+        <a class="kachel" style="--f:#5DB544" href="malhefte/Onkel-Bu-Malheft-Farben-Gruen.pdf" download data-z="download-farben-gruen" aria-label="Malheft Farben Grün als PDF herunterladen">
+          <span class="kn">Grün</span>
+          <span class="km">Ball, Buch, Bus, Hut, Baum, Frosch</span>
+          <span class="kd">PDF herunterladen</span>
+        </a>
+        <a class="kachel" style="--f:#F28A1B" href="malhefte/Onkel-Bu-Malheft-Farben-Orange.pdf" download data-z="download-farben-orange" aria-label="Malheft Farben Orange als PDF herunterladen">
+          <span class="kn">Orange</span>
+          <span class="km">Möhre, Kürbis, Kegel, Eimer, Mütze, Saft</span>
+          <span class="kd">PDF herunterladen</span>
+        </a>
+        <a class="kachel" style="--f:#8E5BD0" href="malhefte/Onkel-Bu-Malheft-Farben-Lila.pdf" download data-z="download-farben-lila" aria-label="Malheft Farben Lila als PDF herunterladen">
+          <span class="kn">Lila</span>
+          <span class="km">Traube, Blume, Krone, Ballon, Socke, Brille</span>
+          <span class="kd">PDF herunterladen</span>
+        </a>
+        <a class="kachel" style="--f:#EE5FA0" href="malhefte/Onkel-Bu-Malheft-Farben-Rosa.pdf" download data-z="download-farben-rosa" aria-label="Malheft Farben Rosa als PDF herunterladen">
+          <span class="kn">Rosa</span>
+          <span class="km">Schwein, Tulpe, Muffin, Lutscher, Schleife, Donut</span>
+          <span class="kd">PDF herunterladen</span>
+        </a>
+        <a class="kachel" style="--f:#8D5B34" href="malhefte/Onkel-Bu-Malheft-Farben-Braun.pdf" download data-z="download-farben-braun" aria-label="Malheft Farben Braun als PDF herunterladen">
+          <span class="kn">Braun</span>
+          <span class="km">Bär, Nuss, Tisch, Tür, Koffer, Schuh</span>
+          <span class="kd">PDF herunterladen</span>
+        </a>
+        <a class="kachel" style="--f:#2B2B2B" href="malhefte/Onkel-Bu-Malheft-Farben-Schwarz.pdf" download data-z="download-farben-schwarz" aria-label="Malheft Farben Schwarz als PDF herunterladen">
+          <span class="kn">Schwarz</span>
+          <span class="km">Reifen, Pfanne, Auto, Hut, Katze, Uhr</span>
+          <span class="kd">PDF herunterladen</span>
+        </a>
+        </div>
+      </div></div>
+    </section>
     <a class="knopf" style="--f:var(--rosa)" data-z="instagram" href="https://www.instagram.com/heyonkelbu/">
       <span class="emo">📸</span>
       <span><b>Instagram</b><small>Kurze Clips & Tipps für Eltern</small><span class="at">@heyonkelbu</span></span>
@@ -118,9 +205,18 @@
    Auswerten: python zaehler_lesen.py (im Ordner Onkel-Bu). Eigene Besuche nicht zaehlen: Seite einmal mit ?intern oeffnen. */
 (function(){
   var B='https://hits.sh/buyakasa.github.io/onkelbu-z/';
+  var intern=false;
   try{ if(location.search.indexOf('intern')>-1) localStorage.setItem('ob-intern','1');
-       if(localStorage.getItem('ob-intern')) return; }catch(e){}
-  function z(k){ try{ fetch(B+k+'.svg',{mode:'no-cors',keepalive:true,cache:'no-store'}); }catch(e){} }
+       intern=!!localStorage.getItem('ob-intern'); }catch(e){}
+  function z(k){ if(intern) return; try{ fetch(B+k+'.svg',{mode:'no-cors',keepalive:true,cache:'no-store'}); }catch(e){} }
+  /* Lernmittel auf-/zuklappen */
+  var lb=document.getElementById('lm-btn'), lm=document.getElementById('lm');
+  function lmOpen(o,click){
+    lm.classList.toggle('offen',o); lb.setAttribute('aria-expanded',o?'true':'false');
+    if(o&&click){ z('lernmittel-offen'); setTimeout(function(){ lb.scrollIntoView({behavior:'smooth',block:'start'}); },60); }
+  }
+  lb.addEventListener('click',function(){ lmOpen(!lm.classList.contains('offen'),true); });
+  if(location.hash==='#lernmittel') lmOpen(true,false);
   var ua=navigator.userAgent, r=document.referrer||'', q='direkt';
   if(/Instagram/i.test(ua)||/instagram\./.test(r)) q='instagram';
   else if(/musical_ly|TikTok|BytedanceWebview/i.test(ua)||/tiktok\./.test(r)) q='tiktok';
@@ -128,7 +224,7 @@
   else if(/Pinterest/i.test(ua)||/pinterest\./.test(r)) q='pinterest';
   else if(/youtube\.|youtu\.be/.test(r)) q='youtube';
   else if(r) q='andere';
-  z('aufruf'); z('quelle-'+q);
+  if(!intern){ z('aufruf'); z('quelle-'+q); }
   document.querySelectorAll('a[data-z]').forEach(function(a){
     a.addEventListener('click',function(){ z('klick-'+a.getAttribute('data-z')); });
   });
