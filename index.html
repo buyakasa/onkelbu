@@ -83,12 +83,13 @@
   .chip.bald{border:2px dashed #b5b5bd; color:#8d8d97; background:rgba(255,255,255,.6)}
   .chip.bald small{font:700 .68rem "Nunito",sans-serif; background:#eee; color:#777; border-radius:999px; padding:1px 7px}
   .kacheln{display:grid; grid-template-columns:repeat(2,1fr); gap:10px}
-  .kachel{display:flex; flex-direction:column; gap:4px; text-decoration:none; color:#fff; background:var(--f); border-radius:16px;
-          padding:14px 12px 12px; text-align:left; box-shadow:0 4px 12px rgba(0,0,0,.14); transition:transform .15s}
+  .kachel{display:flex; flex-direction:column; gap:4px; text-decoration:none; color:var(--text); position:relative; background:color-mix(in srgb, var(--f) 20%, #fff); border-radius:16px;
+          padding:14px 12px 12px; text-align:left; box-shadow:inset 0 0 0 3px var(--f), 0 4px 12px rgba(0,0,0,.14); transition:transform .15s}
   .kachel:active{transform:scale(.97)}
   .kachel .kn{font-family:"Baloo 2",sans-serif; font-weight:800; font-size:1.55rem; line-height:1.05}
-  .kachel .km{font-size:.76rem; line-height:1.3; opacity:.92; flex:1}
-  .kachel .kd{margin-top:6px; align-self:flex-start; background:rgba(255,255,255,.95); color:var(--text); font-weight:700; font-size:.76rem; padding:5px 10px; border-radius:999px}
+  .kachel .km{font-size:.78rem; line-height:1.3; color:var(--weich); flex:1}
+  .kachel .kd{display:block; margin-top:8px; align-self:stretch; text-align:center; white-space:nowrap; background:#fff; color:var(--text);
+              border:2px solid var(--f); border-radius:999px; font-weight:800; font-size:.68rem; padding:7px 4px}
   [hidden]{display:none!important}
 
   /* App-Symbole */
@@ -112,6 +113,21 @@
          text-transform:uppercase; padding:3px 11px; border-radius:999px; box-shadow:0 3px 8px rgba(0,0,0,.22); transform:rotate(3deg)}
   @keyframes puls{0%,100%{box-shadow:0 10px 26px rgba(255,170,0,.45),0 0 0 3px #fff inset}50%{box-shadow:0 12px 32px rgba(255,170,0,.7),0 0 0 3px #fff inset}}
   @media (prefers-reduced-motion:reduce){button.knopf.hervor{animation:none}}
+
+  /* Ruhige Bewegung (nur wenn das Geraet Bewegung erlaubt) */
+  h1 .ch{color:var(--c,inherit)}
+  @keyframes rein{from{opacity:0;transform:translateY(12px)}}
+  @media (prefers-reduced-motion:no-preference){
+    /* 1) Titel faerbt sich Buchstabe fuer Buchstabe ein */
+    h1 .ch{transition:color .8s ease; transition-delay:calc(var(--n) * 70ms + .25s)}
+    h1:not(.fertig) .ch{color:#c9c9d1}
+    /* 3) Knoepfe gleiten sanft herein */
+    nav > .knopf{animation:rein .7s cubic-bezier(.2,.7,.2,1) backwards; animation-delay:calc(.5s + var(--k) * 110ms)}
+    nav > button.knopf.hervor{animation:rein .7s cubic-bezier(.2,.7,.2,1) backwards calc(.5s + var(--k) * 110ms), puls 3.6s ease-in-out 1.6s infinite}
+    /* 2) Kacheln: erst volle Farbe ueber dem Text, dann verblasst sie und der Text darunter wird sichtbar */
+    .kachel::after{content:""; position:absolute; inset:0; border-radius:inherit; background:var(--f); opacity:1; pointer-events:none}
+    .lm.offen .kachel::after{opacity:0; transition:opacity 1.8s ease calc(.5s + var(--i) * 200ms)}
+  }
 </style>
 </head>
 <body>
@@ -130,7 +146,27 @@
   <div class="punkte" aria-hidden="true">
     <i style="background:var(--rot)"></i><i style="background:var(--orange)"></i><i style="background:var(--gelb)"></i><i style="background:var(--gruen)"></i><i style="background:var(--blau)"></i><i style="background:var(--lila)"></i><i style="background:var(--rosa)"></i>
   </div>
-  <h1>Lernen mit <span class="b">Onkel Bu</span> 🌈</h1>
+  <h1 aria-label="Lernen mit Onkel Bu">Lernen mit <span class="b">Onkel Bu</span> 🌈</h1>
+  <script>
+  (function(){
+    var h=document.querySelector('h1'), n=0, farben=['#E5484D','#F28A1B','#E9AA00','#5DB544','#3F8FE0','#8E5BD0','#EE5FA0'], fi=0;
+    function split(node,bunt){
+      var t=node.nodeValue, f=document.createDocumentFragment();
+      Array.from(t).forEach(function(c){
+        if(c===' '||/\s/.test(c)||/[\u{1F300}-\u{1FAFF}]/u.test(c)){ f.appendChild(document.createTextNode(c)); return; }
+        var sp=document.createElement('span'); sp.className='ch'; sp.setAttribute('aria-hidden','true'); sp.textContent=c;
+        sp.style.setProperty('--n',n++); if(bunt) sp.style.setProperty('--c',farben[fi++%farben.length]);
+        f.appendChild(sp);
+      });
+      node.parentNode.replaceChild(f,node);
+    }
+    Array.from(h.childNodes).forEach(function(nd){
+      if(nd.nodeType===3) split(nd,false);
+      else if(nd.nodeType===1&&nd.className==='b') Array.from(nd.childNodes).forEach(function(c){ if(c.nodeType===3) split(c,false); });
+    });
+    setTimeout(function(){ h.classList.add('fertig'); },120);
+  })();
+  </script>
   <p class="unter">Ruhige Lernvideos für Kleinkinder ab 1 Jahr – ohne Blinken, ohne Lärm, mit echter Stimme.</p>
   <span class="termin">🗓️ Neue Folgen Di + Fr um 16 Uhr</span>
 
@@ -158,47 +194,47 @@
         <a class="kachel" style="--f:#E5484D" href="malhefte/Onkel-Bu-Malheft-Farben-Rot.pdf" download data-z="download-farben-rot" aria-label="Malheft Farben Rot als PDF herunterladen">
           <span class="kn">Rot</span>
           <span class="km">Herz, Pilz, Haus, Zug, Stift, Topf</span>
-          <span class="kd">PDF herunterladen</span>
+          <span class="kd">Kostenlos runterladen</span>
         </a>
         <a class="kachel" style="--f:#3F8FE0" href="malhefte/Onkel-Bu-Malheft-Farben-Blau.pdf" download data-z="download-farben-blau" aria-label="Malheft Farben Blau als PDF herunterladen">
           <span class="kn">Blau</span>
           <span class="km">Wal, Boot, Schirm, Stuhl, Eis, Schuh</span>
-          <span class="kd">PDF herunterladen</span>
+          <span class="kd">Kostenlos runterladen</span>
         </a>
         <a class="kachel" style="--f:#E9AA00" href="malhefte/Onkel-Bu-Malheft-Farben-Gelb.pdf" download data-z="download-farben-gelb" aria-label="Malheft Farben Gelb als PDF herunterladen">
           <span class="kn">Gelb</span>
           <span class="km">Stern, Sonne, Mais, Licht, Kran, Brot</span>
-          <span class="kd">PDF herunterladen</span>
+          <span class="kd">Kostenlos runterladen</span>
         </a>
         <a class="kachel" style="--f:#5DB544" href="malhefte/Onkel-Bu-Malheft-Farben-Gruen.pdf" download data-z="download-farben-gruen" aria-label="Malheft Farben Grün als PDF herunterladen">
           <span class="kn">Grün</span>
           <span class="km">Ball, Buch, Bus, Hut, Baum, Frosch</span>
-          <span class="kd">PDF herunterladen</span>
+          <span class="kd">Kostenlos runterladen</span>
         </a>
         <a class="kachel" style="--f:#F28A1B" href="malhefte/Onkel-Bu-Malheft-Farben-Orange.pdf" download data-z="download-farben-orange" aria-label="Malheft Farben Orange als PDF herunterladen">
           <span class="kn">Orange</span>
           <span class="km">Möhre, Kürbis, Kegel, Eimer, Mütze, Saft</span>
-          <span class="kd">PDF herunterladen</span>
+          <span class="kd">Kostenlos runterladen</span>
         </a>
         <a class="kachel" style="--f:#8E5BD0" href="malhefte/Onkel-Bu-Malheft-Farben-Lila.pdf" download data-z="download-farben-lila" aria-label="Malheft Farben Lila als PDF herunterladen">
           <span class="kn">Lila</span>
           <span class="km">Traube, Blume, Krone, Ballon, Socke, Brille</span>
-          <span class="kd">PDF herunterladen</span>
+          <span class="kd">Kostenlos runterladen</span>
         </a>
         <a class="kachel" style="--f:#EE5FA0" href="malhefte/Onkel-Bu-Malheft-Farben-Rosa.pdf" download data-z="download-farben-rosa" aria-label="Malheft Farben Rosa als PDF herunterladen">
           <span class="kn">Rosa</span>
           <span class="km">Schwein, Tulpe, Muffin, Lutscher, Schleife, Donut</span>
-          <span class="kd">PDF herunterladen</span>
+          <span class="kd">Kostenlos runterladen</span>
         </a>
         <a class="kachel" style="--f:#8D5B34" href="malhefte/Onkel-Bu-Malheft-Farben-Braun.pdf" download data-z="download-farben-braun" aria-label="Malheft Farben Braun als PDF herunterladen">
           <span class="kn">Braun</span>
           <span class="km">Bär, Nuss, Tisch, Tür, Koffer, Schuh</span>
-          <span class="kd">PDF herunterladen</span>
+          <span class="kd">Kostenlos runterladen</span>
         </a>
         <a class="kachel" style="--f:#2B2B2B" href="malhefte/Onkel-Bu-Malheft-Farben-Schwarz.pdf" download data-z="download-farben-schwarz" aria-label="Malheft Farben Schwarz als PDF herunterladen">
           <span class="kn">Schwarz</span>
           <span class="km">Reifen, Pfanne, Auto, Hut, Katze, Uhr</span>
-          <span class="kd">PDF herunterladen</span>
+          <span class="kd">Kostenlos runterladen</span>
         </a>
         </div>
       </div></div>
@@ -238,6 +274,8 @@
     lm.classList.toggle('offen',o); lb.setAttribute('aria-expanded',o?'true':'false');
     if(o&&click){ z('lernmittel-offen'); setTimeout(function(){ lb.scrollIntoView({behavior:'smooth',block:'start'}); },60); }
   }
+  document.querySelectorAll('nav > .knopf').forEach(function(e,i){ e.style.setProperty('--k',i); });
+  document.querySelectorAll('.kachel').forEach(function(e,i){ e.style.setProperty('--i',i); });
   lb.addEventListener('click',function(){ lmOpen(!lm.classList.contains('offen'),true); });
   if(location.hash==='#lernmittel') lmOpen(true,false);
   var ua=navigator.userAgent, r=document.referrer||'', q='direkt';
