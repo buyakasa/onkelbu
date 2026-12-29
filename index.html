@@ -176,7 +176,7 @@
     <button type="button" class="knopf hervor" id="lm-btn" style="--f:#ffb300" aria-expanded="false" aria-controls="lm">
       <span class="badge">Gratis</span>
       <span class="emo">🖍️</span>
-      <span><b>Lernmittel</b><small>9 Malhefte zum Ausdrucken. Tippen &amp; ausmalen!</small></span>
+      <span><b>Lernmittel</b><small>11 Malhefte zum Ausdrucken. Tippen &amp; ausmalen!</small></span>
       <span class="pfeil">▾</span>
     </button>
     <section class="lm" id="lm" aria-label="Malhefte">
@@ -184,9 +184,10 @@
         <div class="chips" role="tablist" aria-label="Themen">
           <button type="button" class="chip" role="tab" aria-selected="true" data-cat="farben">Farben</button>
           <span class="chip bald" aria-disabled="true">Formen <small>bald</small></span>
-          <span class="chip bald" aria-disabled="true">Tiere <small>bald</small></span>
+          <button type="button" class="chip" role="tab" aria-selected="false" data-cat="tiere">Tiere</button>
         </div>
-        <p class="lm-hint">Ein Heft pro Farbe: 6 Alltagsmotive zum Ausmalen. Oben rechts zeigt die Vorlage, wie es aussieht.</p>
+        <p class="lm-hint" data-group="farben">Ein Heft pro Farbe: 6 Alltagsmotive zum Ausmalen. Oben rechts zeigt die Vorlage, wie es aussieht.</p>
+        <p class="lm-hint" data-group="tiere" hidden>Ein Heft pro Tiere-Folge: die Tiere aus dem Video zum Ausmalen. Oben rechts zeigt die Vorlage, wie es aussieht.</p>
         <div class="kacheln" data-group="farben" role="tabpanel">
         <a class="kachel" style="--f:#E5484D" href="malhefte/Onkel-Bu-Malheft-Farben-Rot.pdf" download data-z="download-farben-rot" aria-label="Malheft Farben Rot als PDF herunterladen">
           <span class="kn">Rot</span>
@@ -234,6 +235,18 @@
           <span class="kd">Kostenlos runterladen</span>
         </a>
         </div>
+        <div class="kacheln" data-group="tiere" role="tabpanel" hidden>
+        <a class="kachel" style="--f:#D6701E" href="malhefte/Onkel-Bu-Malheft-Tiere-Kuh-Schwein-Schaf.pdf" download data-z="download-tiere-1" aria-label="Malheft Tiere Kuh, Schwein, Schaf als PDF herunterladen">
+          <span class="kn">Tiere 1</span>
+          <span class="km">Kuh, Schwein, Schaf</span>
+          <span class="kd">Kostenlos runterladen</span>
+        </a>
+        <a class="kachel" style="--f:#D6701E" href="malhefte/Onkel-Bu-Malheft-Tiere-Hund-Katze-Ente.pdf" download data-z="download-tiere-2" aria-label="Malheft Tiere Hund, Katze, Ente als PDF herunterladen">
+          <span class="kn">Tiere 2</span>
+          <span class="km">Hund, Katze, Ente</span>
+          <span class="kd">Kostenlos runterladen</span>
+        </a>
+        </div>
       </div></div>
     </section>
     <a class="knopf" style="--f:#d6249f" data-z="instagram" href="https://www.instagram.com/lernenmitonkelbu/">
@@ -274,7 +287,14 @@
   document.querySelectorAll('nav > .knopf').forEach(function(e,i){ e.style.setProperty('--k',i); });
   document.querySelectorAll('.kachel').forEach(function(e,i){ e.style.setProperty('--i',i); });
   lb.addEventListener('click',function(){ lmOpen(!lm.classList.contains('offen'),true); });
+  /* Themen umschalten (29.12.2026: Tiere dazu) */
+  function zeige(cat){
+    document.querySelectorAll('.chip[data-cat]').forEach(function(c){ c.setAttribute('aria-selected',c.getAttribute('data-cat')===cat?'true':'false'); });
+    document.querySelectorAll('#lm [data-group]').forEach(function(g){ g.hidden=g.getAttribute('data-group')!==cat; });
+  }
+  document.querySelectorAll('.chip[data-cat]').forEach(function(c){ c.addEventListener('click',function(){ zeige(c.getAttribute('data-cat')); z('thema-'+c.getAttribute('data-cat')); }); });
   if(location.hash==='#lernmittel') lmOpen(true,false);
+  if(location.hash==='#tiere'){ lmOpen(true,false); zeige('tiere'); }
   var ua=navigator.userAgent, r=document.referrer||'', q='direkt';
   if(/Instagram/i.test(ua)||/instagram\./.test(r)) q='instagram';
   else if(/musical_ly|TikTok|BytedanceWebview/i.test(ua)||/tiktok\./.test(r)) q='tiktok';
