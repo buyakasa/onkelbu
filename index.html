@@ -176,17 +176,18 @@
     <button type="button" class="knopf hervor" id="lm-btn" style="--f:#ffb300" aria-expanded="false" aria-controls="lm">
       <span class="badge">Gratis</span>
       <span class="emo">🖍️</span>
-      <span><b>Lernmittel</b><small>11 Malhefte zum Ausdrucken. Tippen &amp; ausmalen!</small></span>
+      <span><b>Lernmittel</b><small>15 Malhefte zum Ausdrucken. Tippen &amp; ausmalen!</small></span>
       <span class="pfeil">▾</span>
     </button>
     <section class="lm" id="lm" aria-label="Malhefte">
       <div class="lm-in"><div class="lm-box">
         <div class="chips" role="tablist" aria-label="Themen">
           <button type="button" class="chip" role="tab" aria-selected="true" data-cat="farben">Farben</button>
-          <span class="chip bald" aria-disabled="true">Formen <small>bald</small></span>
+          <button type="button" class="chip" role="tab" aria-selected="false" data-cat="formen">Formen</button>
           <button type="button" class="chip" role="tab" aria-selected="false" data-cat="tiere">Tiere</button>
         </div>
         <p class="lm-hint" data-group="farben">Ein Heft pro Farbe: 6 Alltagsmotive zum Ausmalen. Oben rechts zeigt die Vorlage, wie es aussieht.</p>
+        <p class="lm-hint" data-group="formen" hidden>Ein Heft pro Form: die 6 Dinge aus dem Video zum Ausmalen. Oben rechts zeigt die Vorlage, wie es aussieht.</p>
         <p class="lm-hint" data-group="tiere" hidden>Ein Heft pro Tiere-Folge: die Tiere aus dem Video zum Ausmalen. Oben rechts zeigt die Vorlage, wie es aussieht.</p>
         <div class="kacheln" data-group="farben" role="tabpanel">
         <a class="kachel" style="--f:#E5484D" href="malhefte/Onkel-Bu-Malheft-Farben-Rot.pdf" download data-z="download-farben-rot" aria-label="Malheft Farben Rot als PDF herunterladen">
@@ -232,6 +233,28 @@
         <a class="kachel" style="--f:#2B2B2B" href="malhefte/Onkel-Bu-Malheft-Farben-Schwarz.pdf" download data-z="download-farben-schwarz" aria-label="Malheft Farben Schwarz als PDF herunterladen">
           <span class="kn">Schwarz</span>
           <span class="km">Reifen, Pfanne, Auto, Hut, Katze, Uhr</span>
+          <span class="kd">Kostenlos runterladen</span>
+        </a>
+        </div>
+        <div class="kacheln" data-group="formen" role="tabpanel" hidden>
+        <a class="kachel" style="--f:#E5484D" href="malhefte/Onkel-Bu-Malheft-Formen-Kreis.pdf" download data-z="download-formen-kreis" aria-label="Malheft Formen Kreis als PDF herunterladen">
+          <span class="kn">Kreis</span>
+          <span class="km">Uhr, Ball, Orange, Teller, Keks, Knopf</span>
+          <span class="kd">Kostenlos runterladen</span>
+        </a>
+        <a class="kachel" style="--f:#E9AA00" href="malhefte/Onkel-Bu-Malheft-Formen-Dreieck.pdf" download data-z="download-formen-dreieck" aria-label="Malheft Formen Dreieck als PDF herunterladen">
+          <span class="kn">Dreieck</span>
+          <span class="km">Pizza, Schild, Zelt, Kleiderbügel, Sandwich, Fähnchen</span>
+          <span class="kd">Kostenlos runterladen</span>
+        </a>
+        <a class="kachel" style="--f:#3F8FE0" href="malhefte/Onkel-Bu-Malheft-Formen-Rechteck.pdf" download data-z="download-formen-rechteck" aria-label="Malheft Formen Rechteck als PDF herunterladen">
+          <span class="kn">Rechteck</span>
+          <span class="km">Tür, Bett, Bus, Buch, Schokolade, Kühlschrank</span>
+          <span class="kd">Kostenlos runterladen</span>
+        </a>
+        <a class="kachel" style="--f:#5DB544" href="malhefte/Onkel-Bu-Malheft-Formen-Quadrat.pdf" download data-z="download-formen-quadrat" aria-label="Malheft Formen Quadrat als PDF herunterladen">
+          <span class="kn">Quadrat</span>
+          <span class="km">Toast, Fenster, Geschenk, Würfel, Kissen, Waffel</span>
           <span class="kd">Kostenlos runterladen</span>
         </a>
         </div>
@@ -294,7 +317,7 @@
   }
   document.querySelectorAll('.chip[data-cat]').forEach(function(c){ c.addEventListener('click',function(){ zeige(c.getAttribute('data-cat')); z('thema-'+c.getAttribute('data-cat')); }); });
   if(location.hash==='#lernmittel') lmOpen(true,false);
-  if(location.hash==='#tiere'){ lmOpen(true,false); zeige('tiere'); }
+  if(/^#(farben|formen|tiere)$/.test(location.hash)){ lmOpen(true,false); zeige(location.hash.slice(1)); }
   var ua=navigator.userAgent, r=document.referrer||'', q='direkt';
   if(/Instagram/i.test(ua)||/instagram\./.test(r)) q='instagram';
   else if(/musical_ly|TikTok|BytedanceWebview/i.test(ua)||/tiktok\./.test(r)) q='tiktok';
