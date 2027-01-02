@@ -8,3 +8,4 @@ Eigene Link-in-Bio-Seite (statt Bitly/Linktree), erstellt 03.11.2026.
 - Neues Heft: PDF in malhefte/ legen, Kachel in index.html ergaenzen (data-z="download-<thema>-<name>").
 - Zaehler (hits.sh): neue Ereignisse lernmittel-offen und klick-download-farben-<farbe>.
 - /links/ leitet auf die Hauptseite weiter (alte QR-Codes). impressum.html und datenschutz.html in /links/ sind noch Vorlagen.
+- Heft mit Termin: Kachel mit `hidden data-ab="2027-01-08T15:55:00+01:00"` schaltet sich selbst frei, die Anzahl im Knopf zaehlt automatisch mit (02.01.2027).

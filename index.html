@@ -176,7 +176,7 @@
     <button type="button" class="knopf hervor" id="lm-btn" style="--f:#ffb300" aria-expanded="false" aria-controls="lm">
       <span class="badge">Gratis</span>
       <span class="emo">🖍️</span>
-      <span><b>Lernmittel</b><small>15 Malhefte zum Ausdrucken. Tippen &amp; ausmalen!</small></span>
+      <span><b>Lernmittel</b><small><span id="lm-zahl">15</span> Malhefte zum Ausdrucken. Tippen &amp; ausmalen!</small></span>
       <span class="pfeil">▾</span>
     </button>
     <section class="lm" id="lm" aria-label="Malhefte">
@@ -269,6 +269,16 @@
           <span class="km">Hund, Katze, Ente</span>
           <span class="kd">Kostenlos runterladen</span>
         </a>
+        <a class="kachel" hidden data-ab="2027-01-05T15:55:00+01:00" style="--f:#D6701E" href="malhefte/Onkel-Bu-Malheft-Tiere-Pferd-Huhn-Ziege.pdf" download data-z="download-tiere-3" aria-label="Malheft Tiere Pferd, Huhn, Ziege als PDF herunterladen">
+          <span class="kn">Tiere 3</span>
+          <span class="km">Pferd, Huhn, Ziege</span>
+          <span class="kd">Kostenlos runterladen</span>
+        </a>
+        <a class="kachel" hidden data-ab="2027-01-08T15:55:00+01:00" style="--f:#D6701E" href="malhefte/Onkel-Bu-Malheft-Tiere-Meerschweinchen-Vogel-Biene.pdf" download data-z="download-tiere-4" aria-label="Malheft Tiere Meerschweinchen, Vogel, Biene als PDF herunterladen">
+          <span class="kn">Tiere 4</span>
+          <span class="km">Meerschweinchen, Vogel, Biene</span>
+          <span class="kd">Kostenlos runterladen</span>
+        </a>
         </div>
       </div></div>
     </section>
@@ -308,6 +318,9 @@
     if(o&&click){ z('lernmittel-offen'); setTimeout(function(){ lb.scrollIntoView({behavior:'smooth',block:'start'}); },60); }
   }
   document.querySelectorAll('nav > .knopf').forEach(function(e,i){ e.style.setProperty('--k',i); });
+  /* Neue Hefte schalten sich zum Videostart selbst frei: data-ab="Zeitpunkt" + hidden (02.01.2027) */
+  document.querySelectorAll('.kachel[data-ab]').forEach(function(e){ if(Date.now()>=Date.parse(e.getAttribute('data-ab'))) e.hidden=false; });
+  document.getElementById('lm-zahl').textContent=document.querySelectorAll('.kachel:not([hidden])').length;
   document.querySelectorAll('.kachel').forEach(function(e,i){ e.style.setProperty('--i',i); });
   lb.addEventListener('click',function(){ lmOpen(!lm.classList.contains('offen'),true); });
   /* Themen umschalten (29.12.2026: Tiere dazu) */
